@@ -34,6 +34,7 @@ export class CobroRepository {
         {
           model: periodoModel,
           as: 'periodo',
+          attributes: [],
         },
       ],
       transaction,

@@ -3,7 +3,7 @@ import { CloseBD, ConnectDB } from './config/bd-init.js';
 
 import { env } from './config/env.js';
 
-const PORT = process.env.PORT || env.PORT;
+const PORT = process.env.PORT || env.port;
 
 let server;
 

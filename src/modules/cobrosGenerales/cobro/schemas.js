@@ -9,7 +9,7 @@ export const CobroQuery = z.object({
   tipo_cobro: reqEnum({
     label: 'Tipo cobro',
     required: false,
-    values: ['TODOS'],
+    values: ['TODOS', 'ACCION_ALCANTARILLADO', 'ACCION_AGUA'],
   }),
 });
 

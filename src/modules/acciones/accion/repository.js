@@ -1,4 +1,4 @@
-import { col, fn } from 'sequelize';
+import { col, fn, Op, cast, where as sequelizeWhere } from 'sequelize';
 import { accionModel } from '../../../models/accion/accion.model.js';
 import { socioModel } from '../../../models/socio.model.js';
 import { tarifaModel } from '../../../models/tarifa/tarifa.model.js';
@@ -61,13 +61,21 @@ export class AccionRepository {
     const data = await accionModel.findByPk(id, { transaction, raw: true });
     return !data ? null : data;
   }
+  static async update({ id, payload, transaction = null }) {
+    const data = await accionModel.findByPk(id, { transaction });
+    if (!data) {
+      return null;
+    }
+    await data.update(payload, { transaction });
+    return data;
+  }
   static async getSelectByServicio({ search, tipo_servicio }) {
-    const filtros = {};
-
     // Filtrar por tipo de servicio
     if (!tipo_servicio) {
       return [];
     }
+
+    const filtros = { tipo_servicio };
 
     // Nombre completo del socio
     const nombreCompleto = fn(
@@ -91,12 +99,10 @@ export class AccionRepository {
       const busqueda = `%${search.trim()}%`;
 
       filtros[Op.or] = [
-        {
-          codigo_interno: {
-            [Op.iLike]: busqueda,
-          },
-        },
-        whereSequelize(nombreCompleto, {
+        sequelizeWhere(cast(col('acciones.codigo_interno'), 'TEXT'), {
+          [Op.iLike]: `%${search}%`,
+        }),
+        sequelizeWhere(nombreCompleto, {
           [Op.iLike]: busqueda,
         }),
       ];
@@ -121,11 +127,80 @@ export class AccionRepository {
     return [
       {
         value: 0,
-        codigo_interno: null,
-        label: 'TODOS',
+        codigo_interno: 0,
+        label:
+          tipo_servicio == 'AGUA'
+            ? 'TODOS-ACCIONES AGUA'
+            : 'TODOS-ACCIONES ALCANTARILLADO',
       },
       ...data,
     ];
+  }
+  static async getAccionByTipoServicio({ tipo_servicio, search }) {
+    if (!tipo_servicio) {
+      return [];
+    }
+
+    const where = { tipo_servicio };
+
+    const busqueda = search?.trim().replace(/\s+/g, ' ');
+
+    const nombreCompleto = fn(
+      'concat_ws',
+      ' ',
+      col('socioAccion.nombres'),
+      col('socioAccion.primer_apellido'),
+      col('socioAccion.segundo_apellido'),
+    );
+
+    if (busqueda) {
+      const filtro = `%${busqueda}%`;
+
+      where[Op.or] = [
+        sequelizeWhere(cast(col('codigo_interno'), 'TEXT'), {
+          [Op.iLike]: filtro,
+        }),
+        sequelizeWhere(cast(col('socioAccion.ci_socio'), 'TEXT'), {
+          [Op.iLike]: filtro,
+        }),
+        sequelizeWhere(nombreCompleto, {
+          [Op.iLike]: filtro,
+        }),
+        {
+          '$calleAccion.nombre_calle$': {
+            [Op.iLike]: filtro,
+          },
+        },
+      ];
+    }
+
+    const data = await accionModel.findAll({
+      attributes: [
+        'id',
+        'codigo_interno',
+        [col('socioAccion.ci_socio'), 'ci_socio'],
+        [nombreCompleto, 'nombre_socio'],
+        [col('calleAccion.nombre_calle'), 'nombre_calle'],
+      ],
+      include: [
+        {
+          model: socioModel,
+          as: 'socioAccion',
+          attributes: [],
+        },
+        {
+          model: calleRamalModel,
+          as: 'calleAccion',
+          attributes: [],
+        },
+      ],
+      where,
+      limit: busqueda ? undefined : 30,
+      order: [['id', 'ASC']],
+      raw: true,
+    });
+
+    return data;
   }
   static async getByIdByTipoServicio({
     id,
