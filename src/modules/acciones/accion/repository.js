@@ -69,7 +69,7 @@ export class AccionRepository {
     await data.update(payload, { transaction });
     return data;
   }
-  static async getSelectByServicio({ search, tipo_servicio }) {
+  static async getSelectByServicio({ search, tipo_servicio, todos = true }) {
     // Filtrar por tipo de servicio
     if (!tipo_servicio) {
       return [];
@@ -124,17 +124,21 @@ export class AccionRepository {
       raw: true,
     });
 
-    return [
-      {
-        value: 0,
-        codigo_interno: 0,
-        label:
-          tipo_servicio == 'AGUA'
-            ? 'TODOS-ACCIONES AGUA'
-            : 'TODOS-ACCIONES ALCANTARILLADO',
-      },
-      ...data,
-    ];
+    if (todos) {
+      return [
+        {
+          value: 0,
+          codigo_interno: 0,
+          label:
+            tipo_servicio == 'AGUA'
+              ? 'TODOS-ACCIONES AGUA'
+              : 'TODOS-ACCIONES ALCANTARILLADO',
+        },
+        ...data,
+      ];
+    } else {
+      return data;
+    }
   }
   static async getAccionByTipoServicio({ tipo_servicio, search }) {
     if (!tipo_servicio) {

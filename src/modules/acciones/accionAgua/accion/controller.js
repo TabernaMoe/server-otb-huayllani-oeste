@@ -3,6 +3,7 @@ import { UpdateUseCase } from './use-case/update.use-case.js';
 import { GetByIdUseCase } from './use-case/get-by.id.use-case.js';
 import { GetAllUseCase } from './use-case/get-all.use-case.js';
 import { ChangeNameUseCase } from './use-case/change-name.use-case.js';
+import { ChangeNameByServiceUseCase } from '../../accion/use-case/change-name-by-services.use-case.js';
 
 export class AccionAguaController {
   static async getAll(req, res) {
@@ -47,6 +48,17 @@ export class AccionAguaController {
     return res.status(201).json({
       ok: true,
       message: 'Se actualizo correctamente la accion',
+      data,
+    });
+  }
+  static async changeNameByService(req, res) {
+    const data = await ChangeNameByServiceUseCase.execute({
+      payload: req.validated.body,
+      tipo_servicio: 'AGUA',
+    });
+
+    return res.status(200).json({
+      ok: true,
       data,
     });
   }

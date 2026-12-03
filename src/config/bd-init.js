@@ -122,7 +122,7 @@ export async function ConnectDB() {
     await cobroMultaModel.sync({ alter: false });
 
     // 11. Cambio de nombre
-    await cambiarNombreModel.sync({ alter: false });
+    await cambiarNombreModel.sync({ alter: true });
     await cobroCambioNombreModel.sync({ alter: false });
 
     // 13. Egresos

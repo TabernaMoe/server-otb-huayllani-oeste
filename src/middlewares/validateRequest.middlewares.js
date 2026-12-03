@@ -74,12 +74,6 @@ export const paginationQuerySchema = z.object({
     .max(100, 'La búsqueda no debe superar los 100 caracteres')
     .optional()
     .default(''),
-  estado: z
-    .enum(['true', 'false'], {
-      message: 'El estado solo puede ser true o false',
-    })
-    .transform((value) => value === 'true')
-    .optional(),
 });
 
 export const searchQuerySchema = z.object({

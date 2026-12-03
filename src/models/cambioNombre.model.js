@@ -2,7 +2,6 @@ import { sequelize } from '../config/database.js';
 import { DataTypes } from 'sequelize';
 import { accionModel } from './accion/accion.model.js';
 import { socioModel } from '../models/socio.model.js';
-import { usuarioModel } from '../models/auth/usuario.model.js';
 
 export const cambiarNombreModel = sequelize.define(
   'CambiarNombre',
@@ -54,6 +53,10 @@ export const cambiarNombreModel = sequelize.define(
       type: DataTypes.STRING,
     },
     tipo: { type: DataTypes.ENUM('FAMILIAR', 'AJENO'), allowNull: false },
+    tipo_servicio: {
+      type: DataTypes.ENUM('AGUA', 'ALCANTARILLADO'),
+      defaultValue: 'AGUA',
+    },
     monto: { type: DataTypes.DECIMAL(10, 2), allowNull: false },
     observacion: { type: DataTypes.STRING },
   },

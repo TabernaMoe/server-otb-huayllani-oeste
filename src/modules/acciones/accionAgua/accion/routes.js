@@ -5,16 +5,14 @@ import {
   validateRequest,
 } from '../../../../middlewares/validateRequest.middlewares.js';
 import { AccionAguaController } from './controller.js';
-import {
-  accionSchema,
-  accionUpdateSchema,
-  cambioNombreSchema,
-} from './schema.js';
+import { accionSchema, accionUpdateSchema } from './schema.js';
 import { SocioController } from '../../../socios/socios.controller.js';
 import { TaricaController } from '../../../tarifa/tarifa.controller.js';
 import { CalleRamalController } from '../../../calleRamal/calleRamal.controller.js';
 import { ControllerTipoAccion } from '../tipoAccion/controller.js';
 import { DetalleAccionController } from '../detalleAccion/controller.js';
+//
+import { cambioNombreSchema } from '../../accion/schema.js';
 
 const routes = new Router();
 
@@ -38,11 +36,6 @@ routes
     '/',
     validateRequest({ bodySchema: accionSchema }),
     asyncHandler(AccionAguaController.create),
-  )
-  .post(
-    '/cambiar-nombre',
-    validateRequest({ bodySchema: cambioNombreSchema }),
-    asyncHandler(AccionAguaController.changeName),
   )
   .patch(
     '/:id',
