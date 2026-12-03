@@ -11,6 +11,11 @@ const routes = new Router();
 
 routes
   .get('/', asyncHandler(LecturaController.getAll))
+  .get(
+    '/accion/:id',
+    validateRequest({ paramsSchema: idParamSchema }),
+    asyncHandler(LecturaController.getLecturasByAccion),
+  )
   .post(
     '/:id',
     validateRequest({ bodySchema: lecturaSchema, paramsSchema: idParamSchema }),

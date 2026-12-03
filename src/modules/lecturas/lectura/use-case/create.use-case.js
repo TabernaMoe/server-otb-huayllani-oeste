@@ -37,7 +37,7 @@ export class CreateUseCase {
         { accion_id, periodo_id: buscarPeriodoActivo.id, transaction: t },
       );
       if (buscarLecturaPeriodo) {
-        const err = new Error('No se encontro la letura');
+        const err = new Error('Ya exite una lectura para este periodo');
         err.statusCode = 404;
         throw err;
       }

@@ -4,6 +4,8 @@ import { socioModel } from '../../../models/socio.model.js';
 import { calleRamalModel } from '../../../models/calleRamal.model.js';
 import { tarifaModel } from '../../../models/tarifa/tarifa.model.js';
 import { fn, col } from 'sequelize';
+import { periodoModel } from '../../../models/gestiones/periodo.model.js';
+import { gestionModel } from '../../../models/gestiones/gestion.model.js';
 
 export class LecturaRespository {
   static async getAll() {
@@ -15,6 +17,8 @@ export class LecturaRespository {
           'tarifa_id',
           'createdAt',
           'updatedAt',
+          'observacion',
+          'direccion',
         ],
         include: [
           [
@@ -54,10 +58,43 @@ export class LecturaRespository {
           order: [['id', 'DESC']],
         },
       ],
+      where: {
+        tipo_servicio: 'AGUA',
+      },
 
       order: [['id', 'DESC']],
       subQuery: false,
       distinct: true,
+    });
+    return data;
+  }
+  static async getLecturasByAccion({ accion_id }) {
+    const data = await lecturaAguaModel.findAll({
+      attributes: {
+        exclude: [
+          'estado',
+          'puede_editar',
+          'pude_editar_m3',
+          'puede_editar_mora',
+          'observacion_modificacion',
+          'observacion_mora',
+          'createdAt',
+          'updatedAt',
+          'periodo_id',
+          'accion_id',
+        ],
+      },
+      include: [
+        {
+          model: periodoModel,
+          as: 'lecturaPeriodo',
+          attributes: [],
+          include: [
+            { model: gestionModel, as: 'gestion', where: { estado: 'ACTIVO' } },
+          ],
+        },
+      ],
+      where: { accion_id },
     });
     return data;
   }
