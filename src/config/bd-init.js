@@ -126,9 +126,9 @@ export async function ConnectDB() {
     await cobroCambioNombreModel.sync({ alter: false });
 
     // 13. Egresos
-    await CategoriaGastosModel.sync({ alter: false });
-    await BeneficiarioEgresosModel.sync({ alter: false });
-    await EgresosModel.sync({ alter: false });
+    await CategoriaGastosModel.sync({ alter: true });
+    await BeneficiarioEgresosModel.sync({ alter: true });
+    await EgresosModel.sync({ alter: true });
 
     console.log(
       `✅ Tablas cargadas correctamente${shouldResetDatabase ? ' (reiniciadas)' : ''}`,

@@ -1,6 +1,7 @@
 import { EgresosRespository } from '../repository.js';
 import { CategoriaGastosRespository } from '../../categoriaGastos/repository.js';
 import { BeneficiarioRepository } from '../../beneficiario/repository.js';
+import { PeriodoRepository } from '../../../gestiones/periodo/periodo.repository.js';
 
 export class CreateUseCase {
   static async execute({ payload }) {
@@ -24,7 +25,16 @@ export class CreateUseCase {
         },
       });
     }
-    const data = await EgresosRespository.create({ payload });
+
+    const buscarPeriodoActivo = await PeriodoRepository.getPeriodoActual();
+    if (!buscarPeriodoActivo) {
+      const err = new Error('No existe gestion activa');
+      err.statusCode = 404;
+      throw err;
+    }
+    const data = await EgresosRespository.create({
+      payload: { ...payload, periodo_id: buscarPeriodoActivo.id },
+    });
     return data;
   }
 }

@@ -14,33 +14,40 @@ const routes = new Router();
 
 routes
   .get('/', asyncHandler(EgresosController.getAll))
-  .get('/categoria-gastos', asyncHandler(CategoriaGastoController))
+  .get(
+    '/select-categoria-gastos',
+    asyncHandler(CategoriaGastoController.getSelect),
+  )
   .get(
     '/beneficiarios',
     validateRequest({ querySchema: searchQuerySchema }),
     asyncHandler(BeneficiarioController.getAllByName),
+  )
+  .get(
+    '/:id',
+    validateRequest({ paramsSchema: idParamSchema }),
+    asyncHandler(EgresosController.getById),
   )
   .post(
     '/',
     validateRequest({ bodySchema: EgresoSchema }),
     asyncHandler(EgresosController.create),
   )
-  .patch(
-    '/:id',
-    validateRequest(
-      {
-        paramsSchema: idParamSchema,
-        bodySchema: EgresoUpdateSchema,
-      },
-      asyncHandler(EgresosController.update),
-    ),
-  )
+
   .patch(
     '/cambiar-estado/:id',
     validateRequest({
       paramsSchema: idParamSchema,
     }),
     asyncHandler(EgresosController.changeStatus),
+  )
+  .patch(
+    '/:id',
+    validateRequest({
+      paramsSchema: idParamSchema,
+      bodySchema: EgresoUpdateSchema,
+    }),
+    asyncHandler(EgresosController.update),
   );
 
 export default routes;
