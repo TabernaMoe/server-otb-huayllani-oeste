@@ -1,7 +1,12 @@
 import { GetSelectByServicioUseCase } from './use-case/get-select-by-servicio.use-case.js';
 import { GetAccionByTipoServicioUseCase } from './use-case/get-accion-by-tipo-servicio.use-case.js';
+import { GetAllUseCase } from './use-case/get-all.use-case.js';
 
 export class AccionController {
+  static async getAll(req, res) {
+    const data = await GetAllUseCase.execute({ query: req.validated.query });
+    return res.status(200).json({ ok: true, data });
+  }
   static async getSelectByServicio(req, res) {
     const filtros = req.validated?.query ?? req.validated?.body ?? {};
     const data = await GetSelectByServicioUseCase.execute({

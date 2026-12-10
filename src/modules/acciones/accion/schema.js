@@ -14,6 +14,21 @@ export const accionQuery = z.object({
   }),
 });
 
+export const getAllQuery = z.object({
+  tipo_servicio: reqEnum({
+    label: 'Tipo servicio',
+    values: ['AGUA', 'ALCANTARILLADO'],
+    required: false,
+  }),
+  calle_id: reqInteger('Calle', false),
+  estado: reqEnum({
+    label: 'Estado',
+    values: ['ACTIVO', 'PASIVO', 'ANULADO', 'TRASPASO_A_ACCION_AGUA'],
+    required: false,
+  }),
+  tarifa_id: reqInteger('Tarifa', false),
+});
+
 export const cambioNombreSchema = z
   .object({
     socio_nuevo_id: reqInteger('Socio nuevo'),

@@ -404,3 +404,21 @@ export const reqMetodoPago = (label = 'Estado', required = true) => {
 
   return schema;
 };
+
+export const reqBoolean = ({ label = 'Booleano', required = true } = {}) => {
+  let schema = z.boolean({
+    required_error: `El campo ${label} es obligatorio`,
+    invalid_type_error: `El campo ${label} debe ser verdadero o falso`,
+  });
+
+  if (!required) {
+    schema = schema.optional();
+  }
+
+  return z.preprocess((value) => {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+
+    return value;
+  }, schema);
+};

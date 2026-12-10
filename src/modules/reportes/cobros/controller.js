@@ -5,10 +5,16 @@ import { GetCobrosUseCase } from './use-case/get-cobros.use-case.js';
 
 import { GetCobrosPorFechaPorSocioUseCase } from './use-case/get-cobro-por-fecha-por-socio.use-case.js';
 import { GetCobrosSocioUseCase } from './use-case/get-cobro-por-socio.use-case.js';
-
+import { GetCobrosByAccionByRangoFechasUseCase } from './use-case/get-cobros-by-accion-by-rango-fechas.use-case.js';
 export class CobroReportesController {
   static async getCobros(req, res) {
     const data = await GetCobrosUseCase.execute({ query: req.validated.query });
+    return res.status(200).json({ ok: true, data });
+  }
+  static async getCobrosByAccionByRangoFechas(req, res) {
+    const data = await GetCobrosByAccionByRangoFechasUseCase.execute({
+      query: req.validated.query,
+    });
     return res.status(200).json({ ok: true, data });
   }
   static async getcobrosPorFecha(req, res) {

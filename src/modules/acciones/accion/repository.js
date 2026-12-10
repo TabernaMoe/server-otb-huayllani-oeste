@@ -1,4 +1,4 @@
-import { col, fn, Op, cast, where as sequelizeWhere } from 'sequelize';
+import { col, fn, Op, cast, where as sequelizeWhere, where } from 'sequelize';
 import { accionModel } from '../../../models/accion/accion.model.js';
 import { socioModel } from '../../../models/socio.model.js';
 import { tarifaModel } from '../../../models/tarifa/tarifa.model.js';
@@ -6,7 +6,27 @@ import { calleRamalModel } from '../../../models/calleRamal.model.js';
 import { detalleAccionModel } from '../../../models/accion/detalleAccion.model.js';
 
 export class AccionRepository {
-  static async getAll({ tipo_servicio }) {
+  static async getAll({
+    tipo_servicio,
+    calle_id = null,
+    tarifa_id = null,
+    estado = null,
+  }) {
+    if (!tipo_servicio) {
+      return [];
+    }
+    let where = { tipo_servicio };
+
+    if (calle_id) {
+      where.calle_id = calle_id;
+    }
+    if (tarifa_id) {
+      where.tarifa_id = tarifa_id;
+    }
+    if (estado) {
+      where.estado = estado;
+    }
+
     const data = await accionModel.findAll({
       attributes: [
         'id',
@@ -43,17 +63,8 @@ export class AccionRepository {
           as: 'calleAccion',
           attributes: [],
         },
-        {
-          model: detalleAccionModel,
-          as: 'detallesAccion',
-          through: {
-            attributes: [],
-          },
-        },
       ],
-      where: {
-        tipo_servicio,
-      },
+      where,
     });
     return data;
   }

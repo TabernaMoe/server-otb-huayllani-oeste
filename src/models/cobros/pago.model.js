@@ -85,13 +85,17 @@ pagoModel.belongsToMany(cobroModel, {
 cobroModel.hasMany(pagoDetalleModel, {
   foreignKey: 'cobro_id',
 });
-pagoDetalleModel.belongsTo(cobroModel, { foreignKey: 'cobro_id' });
+pagoDetalleModel.belongsTo(cobroModel, {
+  as: 'cobroPagoDetalle',
+  foreignKey: 'cobro_id',
+});
 //--------------
 
 pagoModel.hasMany(pagoDetalleModel, {
   foreignKey: 'pago_id',
 });
 pagoDetalleModel.belongsTo(pagoModel, {
+  as: 'pagoDetalle',
   foreignKey: 'pago_id',
 });
 //--------------

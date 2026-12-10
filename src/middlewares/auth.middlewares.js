@@ -89,7 +89,9 @@ export const checkPermiss = (permisoRequerido) => (req, res, next) => {
   const user = req.usuario;
 
   if (!user) {
-    return res.status(401).json({ ok: false, message: 'Usuario no encontrado' });
+    return res
+      .status(401)
+      .json({ ok: false, message: 'Usuario no encontrado' });
   }
 
   if (user.tipo_usuario !== 'ADMIN') {
