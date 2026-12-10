@@ -1,9 +1,6 @@
-//Descomentar esta parte si no va a usar docker
+import dotenv from 'dotenv';
 
-// import dotenv from 'dotenv';
-// if (process.env.NODE_ENV === 'development') {
-//   dotenv.config();
-// }
+dotenv.config();
 
 export const env = {
   port: process.env.PORT || 3000,
