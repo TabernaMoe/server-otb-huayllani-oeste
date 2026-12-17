@@ -1,37 +1,12 @@
+import { GetAllUseCase } from './use-case/get-all.use-case.js';
+import { CreateUseCase } from './use-case/create.use-case.js';
+import { UpdateUseCase } from './use-case/update.use-case.js';
 import { SocioServices as services } from './socios.services.js';
 
 export class SocioController {
   static async getAll(req, res, next) {
-    try {
-      const page = Number(req.query.page) || 1;
-      const limit = Number(req.query.limit) || 10;
-
-      let search = req.query.search;
-      let estado = req.query.estado;
-
-      search =
-        search && search !== 'undefined' && search !== 'null'
-          ? search.trim()
-          : '';
-
-      if (estado === 'true') {
-        estado = true;
-      } else if (estado === 'false') {
-        estado = false;
-      } else {
-        estado = undefined;
-      }
-
-      const result = await services.getAll(page, limit, search, estado);
-
-      return res.status(200).json({
-        ok: true,
-        message: 'Socios obtenidos correctamente',
-        ...result,
-      });
-    } catch (e) {
-      next(e);
-    }
+    const data = await GetAllUseCase.execute();
+    return res.status(200).json({ ok: true, data });
   }
   static async getSelect(req, res, next) {
     try {
@@ -72,38 +47,15 @@ export class SocioController {
     }
   }
   static async create(req, res, next) {
-    try {
-      const payload = req.body;
-      const { id } = req.usuario;
-
-      const dataCreated = await services.create(id, payload);
-      return res
-        .status(200)
-        .json({ ok: true, message: 'Socio creado correctamente', dataCreated });
-    } catch (e) {
-      next(e);
-    }
+    const data = await CreateUseCase.execute({ payload: req.validated.body });
+    return res.status(200).json({ ok: true, data });
   }
   static async update(req, res, next) {
-    try {
-      const { id } = req.params;
-
-      const payload = req.body;
-      const idNumber = Number(id);
-
-      if (isNaN(idNumber) || !Number.isInteger(idNumber)) {
-        const err = new Error('El id debe ser un número entero');
-        throw err;
-      }
-      const dataUpdated = await services.update(id, payload);
-      return res.status(200).json({
-        ok: true,
-        message: 'Socio actuzalizado correctamente',
-        dataUpdated,
-      });
-    } catch (e) {
-      next(e);
-    }
+    const data = await UpdateUseCase.execute({
+      id: req.validated.params.id,
+      payload: req.validated.body,
+    });
+    return res.status(200).json({ ok: true, data });
   }
   static async cambiarEstado(req, res, next) {
     try {

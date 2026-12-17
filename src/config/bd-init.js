@@ -82,48 +82,48 @@ export async function ConnectDB() {
     await calleRamalModel.sync({ alter: false });
     await tarifaModel.sync({ alter: false });
     await rangoTarifaModel.sync({ alter: false });
-    await socioModel.sync({ alter: false });
+    await socioModel.sync({ alter: true });
 
     // 3. Acciones
-    await tipoAccionModel.sync({ alter: false });
-    await detalleAccionModel.sync({ alter: false });
-    await accionModel.sync({ alter: false });
-    await accionDetalleModel.sync({ alter: false });
+    await tipoAccionModel.sync({ alter: true });
+    await detalleAccionModel.sync({ alter: true });
+    await accionModel.sync({ alter: true });
+    await accionDetalleModel.sync({ alter: true });
 
     // 4. Gestiones y Periodos
     await gestionModel.sync({ alter: false });
     await periodoModel.sync({ alter: false });
 
     // 5. Cobros generales, Pagos y Recibos
-    await cobroModel.sync({ alter: false });
-    await cobroAccionModel.sync({ alter: false });
-    await pagoModel.sync({ alter: false });
-    await pagoDetalleModel.sync({ alter: false });
-    await reciboModel.sync({ alter: false });
+    await cobroModel.sync({ alter: true });
+    await cobroAccionModel.sync({ alter: true });
+    await pagoModel.sync({ alter: true });
+    await pagoDetalleModel.sync({ alter: true });
+    await reciboModel.sync({ alter: true });
 
     // 6. Lecturas y Cobros de agua
-    await lecturaAguaModel.sync({ alter: false });
-    await cambioMedidor.sync({ alter: false });
+    await lecturaAguaModel.sync({ alter: true });
+    await cambioMedidor.sync({ alter: true });
 
     // 7. Inventario
-    await inventarioModel.sync({ alter: false });
+    await inventarioModel.sync({ alter: true });
 
     // 8. Asambleas
-    await asambleaModel.sync({ alter: false });
-    await asistenciaAsambleaModel.sync({ alter: false });
-    await cobroAsamblea.sync({ alter: false });
+    await asambleaModel.sync({ alter: true });
+    await asistenciaAsambleaModel.sync({ alter: true });
+    await cobroAsamblea.sync({ alter: true });
 
     // 9. Pago QR
     await pagoQrModel.sync({ alter: false });
     await PagoQrDetalleModel.sync({ alter: false });
 
     // 10. Multas
-    await multaModel.sync({ alter: false });
-    await cobroMultaModel.sync({ alter: false });
+    await multaModel.sync({ alter: true });
+    await cobroMultaModel.sync({ alter: true });
 
     // 11. Cambio de nombre
     await cambiarNombreModel.sync({ alter: true });
-    await cobroCambioNombreModel.sync({ alter: false });
+    await cobroCambioNombreModel.sync({ alter: true });
 
     // 13. Egresos
     await CategoriaGastosModel.sync({ alter: true });

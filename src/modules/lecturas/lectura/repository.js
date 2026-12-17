@@ -19,6 +19,9 @@ export class LecturaRespository {
           'updatedAt',
           'observacion',
           'direccion',
+          'nro_medidor',
+          'estado',
+          'tipo_servicio',
         ],
         include: [
           [
@@ -60,13 +63,28 @@ export class LecturaRespository {
       ],
       where: {
         tipo_servicio: 'AGUA',
+        estado: 'ACTIVO',
       },
 
       order: [['id', 'DESC']],
       subQuery: false,
       distinct: true,
     });
-    return data;
+
+    const resultado = data.map((accion) => {
+      const json = accion.toJSON();
+
+      return {
+        ...json,
+        lectura_anterior: json.lecturas[0].lectura_anterior ?? null,
+        lectura_actual: json.lecturas[0].lectura_actual ?? null,
+        consumo_m3: json.lecturas[0].consumo_m3 ?? null,
+        precio: json.lecturas[0].precio ?? null,
+        periodo: json.lecturas[0].periodo ?? null,
+        lecturas: undefined,
+      };
+    });
+    return resultado;
   }
   static async getLecturasByAccion({ accion_id }) {
     const data = await lecturaAguaModel.findAll({

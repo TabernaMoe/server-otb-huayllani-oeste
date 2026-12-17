@@ -12,7 +12,7 @@ const routes = new Router();
 routes
   .get('/', asyncHandler(LecturaController.getAll))
   .get(
-    '/accion/:id',
+    '/historial-accion/:id',
     validateRequest({ paramsSchema: idParamSchema }),
     asyncHandler(LecturaController.getLecturasByAccion),
   )

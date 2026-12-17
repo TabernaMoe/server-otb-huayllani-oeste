@@ -23,6 +23,19 @@ export class UpdateUseCase {
         err.statusCode = 404;
         throw err;
       }
+
+      if (
+        buscarAccion.estado == 'ACTIVO' &&
+        parent?.estado &&
+        parent.estado != 'ACTIVO'
+      ) {
+        const err = new Error(
+          'NO SE PUEDE CAMBIAR EL ESTADO DE LA ACCION DE ACTIVO A PASIVO',
+        );
+        err.statusCode = 404;
+        throw err;
+      }
+
       if (calle_id) {
         const buscarCalle = await CalleRepository.getById({
           id: calle_id,

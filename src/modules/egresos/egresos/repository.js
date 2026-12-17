@@ -47,6 +47,13 @@ export class EgresosRespository {
     });
     return !data ? null : data;
   }
+  static async getUltimoEgreso() {
+    const data = await EgresosModel.findOne({
+      order: [['fecha', 'DESC']],
+      raw: true,
+    });
+    return data;
+  }
   static async create({ payload, transaction = null }) {
     const cantidad = await EgresosModel.count({
       transaction,

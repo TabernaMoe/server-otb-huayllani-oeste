@@ -14,6 +14,22 @@ export class CreateUseCase {
       throw err;
     }
 
+    const buscarUltimoIngreso = await EgresosRespository.getUltimoEgreso();
+
+    const ultimaFechaRegistrada = buscarUltimoIngreso
+      ? new Date(buscarUltimoIngreso.fecha)
+      : null;
+
+    const fechaARegistrar = new Date(payload.fecha);
+
+    if (buscarUltimoIngreso && fechaARegistrar < ultimaFechaRegistrada) {
+      const err = new Error(
+        'El egreso debe ser mayor a la ultima fecha registradad',
+      );
+      err.statusCode = 404;
+      throw err;
+    }
+
     const buscarBeneficiario = await BeneficiarioRepository.getByName({
       nombre_beneficiario: payload.beneficiario,
     });

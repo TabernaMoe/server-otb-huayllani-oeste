@@ -18,8 +18,8 @@ export const socioModel = sequelize.define(
         key: 'id',
       },
     },
-    ci_socio: {
-      type: DataTypes.INTEGER,
+    cedula_identidad: {
+      type: DataTypes.STRING,
       allowNull: false,
       unique: true,
     },
@@ -47,14 +47,6 @@ export const socioModel = sequelize.define(
     genero: {
       type: DataTypes.ENUM('MASCULINO', 'FEMENINO'),
       allowNull: false,
-    },
-    direccion: {
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    estado: {
-      type: DataTypes.BOOLEAN,
-      defaultValue: true,
     },
   },
   {

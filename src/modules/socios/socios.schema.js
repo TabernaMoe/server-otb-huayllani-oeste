@@ -7,34 +7,23 @@ import {
   reqGenero,
 } from '../../validators/funcionesZod.js';
 export const socioBaseSchema = z.object({
-  ci_socio: reqCi(),
+  cedula_identidad: reqString({ label: 'Cedula identidad' }),
 
   ci_expedido: reqExpedidoCi(),
 
   nombres: reqString({
     label: 'Nombre del socio',
-    min: 2,
-    max: 100,
-    regex: /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/,
-    regexMessage: 'El nombre solo debe contener letras',
+    min: 3,
   }),
 
   primer_apellido: reqString({
     label: 'Primer apellido',
-    min: 2,
-    max: 100,
-    required: false,
-    regex: /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/,
-    regexMessage: 'El apellido solo debe contener letras',
+    min: 3,
   }),
 
   segundo_apellido: reqString({
     label: 'Segundo apellido',
-    min: 2,
-    max: 100,
-    required: false,
-    regex: /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/,
-    regexMessage: 'El apellido solo debe contener letras',
+    min: 3,
   }),
 
   numero_celular: reqCelular(),
@@ -42,27 +31,17 @@ export const socioBaseSchema = z.object({
   numero_telefono: reqCelular('Telefono', false),
 
   genero: reqGenero(),
-
-  direccion: reqString({
-    label: 'Dirección',
-    min: 5,
-    max: 255,
-    regex: /^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9\s#\-.,/]+$/,
-    regexMessage: 'La dirección contiene caracteres inválidos',
-  }),
 });
 
 export const socioSchema = socioBaseSchema.superRefine((data, ctx) => {
   const primerApellido = data.primer_apellido?.trim();
   const segundoApellido = data.segundo_apellido?.trim();
-
   if (!primerApellido && !segundoApellido) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       path: ['primer_apellido'],
       message: 'Debe ingresar al menos un apellido',
     });
-
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       path: ['segundo_apellido'],
