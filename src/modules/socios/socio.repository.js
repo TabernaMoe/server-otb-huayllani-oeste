@@ -1,4 +1,4 @@
-import { col, fn } from 'sequelize';
+import { col, fn, Sequelize, Op } from 'sequelize';
 import { socioModel } from '../../models/socio.model.js';
 import { usuarioModel } from '../../models/auth/usuario.model.js';
 
@@ -35,6 +35,52 @@ export class SocioRepository {
       ],
       order: [['createdAt', 'DESC']],
     });
+    return data;
+  }
+  static async getSelect({ search = '' } = {}) {
+    const filtros = {};
+    const termino = search?.trim() || '';
+
+    const nombreCompleto = fn(
+      'CONCAT_WS',
+      ' ',
+      col('cedula_identidad'),
+      col('nombres'),
+      col('primer_apellido'),
+      col('segundo_apellido'),
+    );
+
+    if (termino) {
+      const palabras = termino.split(/\s+/);
+
+      filtros[Op.and] = palabras.map((palabra) =>
+        Sequelize.where(nombreCompleto, {
+          [Op.iLike]: `%${palabra}%`,
+        }),
+      );
+    }
+
+    const data = await socioModel.findAll({
+      attributes: [
+        ['id', 'value'],
+        [nombreCompleto, 'label'],
+      ],
+      include: [
+        {
+          model: usuarioModel,
+          as: 'usuarioSocio',
+          attributes: [],
+          where: {
+            estado: true,
+          },
+        },
+      ],
+      where: filtros,
+      limit: termino ? 20 : 10,
+      raw: true,
+      order: [['createdAt', 'DESC']],
+    });
+
     return data;
   }
   static async getByCi({ cedula_identidad, transaction = null }) {

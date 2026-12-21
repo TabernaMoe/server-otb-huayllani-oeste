@@ -14,10 +14,6 @@ export const validateRequest = ({
       }
 
       if (querySchema) {
-        console.log('***********');
-        console.log(req.query);
-        console.log('***********');
-
         validated.query = await querySchema.parseAsync(req.query);
       }
 

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { asyncHandler } from '../../../utils/asyncHandler.js';
 import {
   idParamSchema,
+  searchQuerySchema,
   validateRequest,
 } from '../../../middlewares/validateRequest.middlewares.js';
 import { CobroController } from './controller.js';
@@ -18,7 +19,11 @@ routes
     validateRequest({ querySchema: accionQuery }),
     asyncHandler(AccionController.getSelectByServicio),
   )
-  .get('/select-socio', SocioController.getSelect)
+  .get(
+    '/socios',
+    validateRequest({ querySchema: searchQuerySchema }),
+    asyncHandler(SocioController.getSelect),
+  )
   .get(
     '/socios/:id',
     validateRequest({ paramsSchema: idParamSchema, querySchema: CobroQuery }),

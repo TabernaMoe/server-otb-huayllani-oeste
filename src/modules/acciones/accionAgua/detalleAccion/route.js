@@ -36,7 +36,7 @@ routes
     asyncHandler(DetalleAccionController.update),
   )
   .patch(
-    '/change-status/:id',
+    '/cambiar-estado/:id',
     validateRequest({
       paramsSchema: idParamSchema,
     }),

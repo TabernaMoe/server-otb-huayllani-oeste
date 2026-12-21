@@ -1,9 +1,9 @@
 import { CreateUseCase } from './use-case/create.use-case.js';
 import { UpdateUseCase } from './use-case/update.use-case.js';
-import { GetByIdUseCase } from './use-case/get-by.id.use-case.js';
 import { GetAllUseCase } from './use-case/get-all.use-case.js';
 import { ChangeNameUseCase } from './use-case/change-name.use-case.js';
 import { ChangeNameByServiceUseCase } from '../../accion/use-case/change-name-by-services.use-case.js';
+import { GetByIdUseCase } from './use-case/get-by-id.use-case.js';
 
 export class AccionAguaController {
   static async getAll(req, res) {
@@ -16,11 +16,7 @@ export class AccionAguaController {
   }
   static async getById(req, res) {
     const data = await GetByIdUseCase.execute({ id: req.validated.params.id });
-    return res.status(201).json({
-      ok: true,
-      message: 'Se obtuvo correctamente la accion',
-      data,
-    });
+    return res.status(200).json({ ok: true, data });
   }
   static async create(req, res) {
     const data = await CreateUseCase.execute({ payload: req.validated.body });

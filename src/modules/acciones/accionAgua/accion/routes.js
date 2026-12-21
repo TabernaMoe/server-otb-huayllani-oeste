@@ -3,6 +3,7 @@ import { asyncHandler } from '../../../../utils/asyncHandler.js';
 import {
   idParamSchema,
   validateRequest,
+  searchQuerySchema,
 } from '../../../../middlewares/validateRequest.middlewares.js';
 import { AccionAguaController } from './controller.js';
 import { accionSchema, accionUpdateSchema } from './schema.js';
@@ -12,18 +13,22 @@ import { CalleRamalController } from '../../../calleRamal/calleRamal.controller.
 import { ControllerTipoAccion } from '../tipoAccion/controller.js';
 import { DetalleAccionController } from '../detalleAccion/controller.js';
 //
-import { cambioNombreSchema } from '../../accion/schema.js';
 
+import { AccionController } from '../../accion/controller.js';
 const routes = new Router();
 
 routes
   .get('/', asyncHandler(AccionAguaController.getAll))
-  .get('/socios', SocioController.getSelect)
-  .get('/tarifa', TaricaController.getSelect)
-  .get('/calle', CalleRamalController.getSelect)
+  .get(
+    '/socios',
+    validateRequest({ querySchema: searchQuerySchema }),
+    asyncHandler(SocioController.getSelect),
+  )
+  .get('/tarifas', TaricaController.getSelect)
+  .get('/calles', CalleRamalController.getSelect)
   .get('/tipos-accion', asyncHandler(ControllerTipoAccion.getSelect))
   .get(
-    '/detalle-accion/:id',
+    '/detalles-accion/:id',
     validateRequest({ paramsSchema: idParamSchema }),
     asyncHandler(DetalleAccionController.getSelectBytipo),
   )

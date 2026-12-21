@@ -3,7 +3,9 @@ import { accionModel } from '../../../models/accion/accion.model.js';
 import { socioModel } from '../../../models/socio.model.js';
 import { tarifaModel } from '../../../models/tarifa/tarifa.model.js';
 import { calleRamalModel } from '../../../models/calleRamal.model.js';
-import { detalleAccionModel } from '../../../models/accion/detalleAccion.model.js';
+import { accionDetalleModel } from '../../../models/accion/accionDetalle.model.js';
+import { cobroModel } from '../../../models/cobros/cobro.model.js';
+import { cobroAccionModel } from '../../../models/cobros/tipoCobros/cobroAccion.model.js';
 
 export class AccionRepository {
   static async getAll({
@@ -71,6 +73,44 @@ export class AccionRepository {
   static async getById({ id, transaction = null }) {
     const data = await accionModel.findByPk(id, { transaction, raw: true });
     return !data ? null : data;
+  }
+  static async getByIdWithDetallesCobros({ id, transaction }) {
+    const data = await accionModel.findByPk(id, {
+      attributes: {
+        exclude: ['createdAt', 'updatedAt', 'tarifa_id', 'nro_medidor'],
+      },
+      raw: true,
+      transaction,
+    });
+    if (!data) {
+      return null;
+    }
+
+    const detallesAccion = await accionDetalleModel.findAll({
+      attributes: [
+        ['detalle_accion_id', 'id'],
+        [col('cobrosAccionDetalle.accionCobroDetalle.estado'), 'estado'],
+      ],
+
+      where: { accion_id: id },
+      include: [
+        // { model: detalleAccionModel, as: 'detalleAccionAD' },
+        {
+          model: cobroAccionModel,
+          as: 'cobrosAccionDetalle',
+          attributes: [],
+          include: [
+            {
+              model: cobroModel,
+              as: 'accionCobroDetalle',
+              attributes: [],
+            },
+          ],
+        },
+      ],
+      raw: true,
+    });
+    return { ...data, detallesAccion };
   }
   static async update({ id, payload, transaction = null }) {
     const data = await accionModel.findByPk(id, { transaction });

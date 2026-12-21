@@ -6,8 +6,21 @@ import {
   reqString,
   reqGenero,
 } from '../../validators/funcionesZod.js';
+
+const reqApellido = (label) =>
+  z
+    .string()
+    .trim()
+    .refine((value) => value === '' || value.length >= 3, {
+      message: `${label} debe tener al menos 3 caracteres`,
+    })
+    .nullable()
+    .optional();
+
 export const socioBaseSchema = z.object({
-  cedula_identidad: reqString({ label: 'Cedula identidad' }),
+  cedula_identidad: reqString({
+    label: 'Cedula identidad',
+  }),
 
   ci_expedido: reqExpedidoCi(),
 
@@ -16,15 +29,9 @@ export const socioBaseSchema = z.object({
     min: 3,
   }),
 
-  primer_apellido: reqString({
-    label: 'Primer apellido',
-    min: 3,
-  }),
+  primer_apellido: reqApellido('Primer apellido'),
 
-  segundo_apellido: reqString({
-    label: 'Segundo apellido',
-    min: 3,
-  }),
+  segundo_apellido: reqApellido('Segundo apellido'),
 
   numero_celular: reqCelular(),
 
@@ -36,17 +43,16 @@ export const socioBaseSchema = z.object({
 export const socioSchema = socioBaseSchema.superRefine((data, ctx) => {
   const primerApellido = data.primer_apellido?.trim();
   const segundoApellido = data.segundo_apellido?.trim();
+
   if (!primerApellido && !segundoApellido) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ['primer_apellido'],
-      message: 'Debe ingresar al menos un apellido',
-    });
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ['segundo_apellido'],
-      message: 'Debe ingresar al menos un apellido',
+    ['primer_apellido', 'segundo_apellido'].forEach((campo) => {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: [campo],
+        message: 'Debe ingresar al menos un apellido',
+      });
     });
   }
 });
+
 export const updateSocioSchema = socioBaseSchema.partial();

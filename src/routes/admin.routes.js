@@ -33,12 +33,12 @@ routes
   .use('/socio', socioRoutes)
   .use('/acciones', AccionesRoutes)
   .use('/gestion', gestionRoutes)
-  .use('/cobro', cobroRoutes)
+  // .use('/cobro', cobroRoutes)
   .use('/inventario', InventarioRoutes)
   .use('/asamblea', AsambleaRotues)
   .use('/multa', MultaRoutes)
   .use('/egresos', EgresosRoutes)
-  .use('/cobros-generales', CobrosGeneralesGenerales)
+  .use('/cobros', CobrosGeneralesGenerales)
   .use('/reportes', ReportesRoutes)
   .use('/lectura', LecturaRoutes);
 

@@ -1,97 +1,40 @@
 import { GetAllUseCase } from './use-case/get-all.use-case.js';
 import { CreateUseCase } from './use-case/create.use-case.js';
 import { UpdateUseCase } from './use-case/update.use-case.js';
-import { SocioServices as services } from './socios.services.js';
+import { GetByIdUseCase } from './use-case/get-by-id.use-case.js';
+import { ChangeStatusUseCase } from './use-case/change-status.use-case.js';
+import { GetSelectUseCase } from './use-case/get-select-.use-case.js';
 
 export class SocioController {
   static async getAll(req, res, next) {
     const data = await GetAllUseCase.execute();
     return res.status(200).json({ ok: true, data });
   }
-  static async getSelect(req, res, next) {
-    try {
-      let search = req.query.search;
-
-      search =
-        search && search !== 'undefined' && search !== 'null'
-          ? search.trim()
-          : '';
-
-      const result = await services.getSelect(search);
-
-      return res.status(200).json({
-        ok: true,
-        message: 'Socios obtenidos correctamente',
-        data: result,
-      });
-    } catch (e) {
-      next(e);
-    }
+  static async getById(req, res) {
+    const data = await GetByIdUseCase.execute({ id: req.validated.params.id });
+    return res.status(200).json({ ok: true, data });
   }
-  static async getId(req, res, next) {
-    try {
-      const { id } = req.params;
-
-      const idNumber = Number(id);
-
-      if (isNaN(idNumber) || !Number.isInteger(idNumber)) {
-        const err = new Error('El id debe ser un número entero');
-        throw err;
-      }
-      const dato = await services.getId(id);
-      return res
-        .status(200)
-        .json({ ok: true, message: 'Socio obtenido correctamente', dato });
-    } catch (e) {
-      next(e);
-    }
+  static async getSelect(req, res) {
+    const data = await GetSelectUseCase.execute({
+      search: req.validated.query.search,
+    });
+    return res.status(200).json({ ok: true, data });
   }
-  static async create(req, res, next) {
+  static async create(req, res) {
     const data = await CreateUseCase.execute({ payload: req.validated.body });
     return res.status(200).json({ ok: true, data });
   }
-  static async update(req, res, next) {
+  static async update(req, res) {
     const data = await UpdateUseCase.execute({
       id: req.validated.params.id,
       payload: req.validated.body,
     });
     return res.status(200).json({ ok: true, data });
   }
-  static async cambiarEstado(req, res, next) {
-    try {
-      const { id } = req.params;
-
-      const idNumber = Number(id);
-
-      if (isNaN(idNumber) || !Number.isInteger(idNumber)) {
-        const err = new Error('El id debe ser un número entero');
-        throw err;
-      }
-      const dataToggled = await services.cambiarEstado(id);
-      return res.status(200).json({
-        ok: true,
-        ...dataToggled,
-      });
-    } catch (e) {
-      next(e);
-    }
-  }
-  static async getDetalle(req, res, next) {
-    try {
-      const { id } = req.params;
-      const idNumber = Number(id);
-
-      if (isNaN(idNumber) || !Number.isInteger(idNumber)) {
-        const err = new Error('El id debe ser un número entero');
-        throw err;
-      }
-      const data = await services.getDetalle(idNumber);
-
-      return res
-        .status(200)
-        .json({ ok: true, message: 'Se obtuvo el perfil correctamente', data });
-    } catch (e) {
-      next(e);
-    }
+  static async cambiarEstado(req) {
+    const data = await ChangeStatusUseCase.execute({
+      id: req.validated.params.id,
+    });
+    return res.status(200).json({ ok: true, data });
   }
 }

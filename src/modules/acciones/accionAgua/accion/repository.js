@@ -3,10 +3,12 @@ import { detalleAccionModel } from '../../../../models/accion/detalleAccion.mode
 import { socioModel } from '../../../../models/socio.model.js';
 import { tarifaModel } from '../../../../models/tarifa/tarifa.model.js';
 import { calleRamalModel } from '../../../../models/calleRamal.model.js';
-import { Op, col, fn } from 'sequelize';
-import { accionDetalleModel } from '../../../../models/accion/accionDetalle.model.js';
-import { cobroAccionModel } from '../../../../models/cobros/tipoCobros/cobroAccion.model.js';
 import { cobroModel } from '../../../../models/cobros/cobro.model.js';
+import { cobroAccionModel } from '../../../../models/cobros/tipoCobros/cobroAccion.model.js';
+import { accionDetalleModel } from '../../../../models/accion/accionDetalle.model.js';
+
+import { col, fn } from 'sequelize';
+import { tipoAccionModel } from '../../../../models/accion/tipoAccion.model.js';
 
 export class AccionAguaRepository {
   static async getAll() {
@@ -15,7 +17,7 @@ export class AccionAguaRepository {
         'id',
         'codigo_interno',
         'estado',
-        [col('socioAccion.ci_socio'), 'ci_socio'],
+        [col('socioAccion.cedula_identidad'), 'ci_socio'],
         [
           fn(
             'concat_ws',
@@ -61,7 +63,34 @@ export class AccionAguaRepository {
   }
   static async getById({ id, transaction }) {
     const data = await accionModel.findByPk(id, {
-      attributes: { exclude: ['createdAt', 'updatedAt'] },
+      raw: true,
+      transaction,
+    });
+    if (!data) {
+      return null;
+    }
+    return data;
+  }
+
+  static async getByIdWithDetallesCobros({ id, transaction = null }) {
+    const data = await accionModel.findByPk(id, {
+      attributes: {
+        include: [
+          [
+            fn(
+              'concat_ws',
+              ' ',
+              col('socioAccion.cedula_identidad'),
+              col('socioAccion.nombres'),
+              col('socioAccion.primer_apellido'),
+              col('socioAccion.segundo_apellido'),
+            ),
+            'socio',
+          ],
+        ],
+        exclude: ['createdAt', 'updatedAt'],
+      },
+      include: [{ model: socioModel, as: 'socioAccion', attributes: [] }],
       raw: true,
       transaction,
     });
@@ -73,10 +102,12 @@ export class AccionAguaRepository {
       attributes: [
         ['detalle_accion_id', 'id'],
         [col('cobrosAccionDetalle.accionCobroDetalle.estado'), 'estado'],
+        [col('detalleAccionAD.tipo_accion_id'), 'tipo_accion_id'],
       ],
+
       where: { accion_id: id },
       include: [
-        // { model: detalleAccionModel, as: 'detalleAccionAD' },
+        { model: detalleAccionModel, as: 'detalleAccionAD', attributes: [] },
         {
           model: cobroAccionModel,
           as: 'cobrosAccionDetalle',
@@ -92,7 +123,14 @@ export class AccionAguaRepository {
       ],
       raw: true,
     });
-    return { ...data, detallesAccion };
+    return {
+      ...data,
+      tipo_accion_id: detallesAccion[0].tipo_accion_id,
+      detallesAccion: detallesAccion.map((row) => ({
+        ...row,
+        tipo_accion_id: undefined,
+      })),
+    };
   }
   static async create({ payload, transaction = null }) {
     const data = await accionModel.create(payload, { transaction });

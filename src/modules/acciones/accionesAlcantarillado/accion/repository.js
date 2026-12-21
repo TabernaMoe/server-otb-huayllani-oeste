@@ -15,7 +15,7 @@ export class AccionAlcantarilladoRepository {
         'id',
         'codigo_interno',
         'estado',
-        [col('socioAccion.ci_socio'), 'ci_socio'],
+        [col('socioAccion.cedula_identidad'), 'ci_socio'],
         [
           fn(
             'concat_ws',

@@ -10,7 +10,7 @@ export class TipoAccionRepository {
     return data;
   }
   static async getById({ id, transaction = null }) {
-    const data = await tipoAccionModel.findByPk(id, { transaction });
+    const data = await tipoAccionModel.findByPk(id, { transaction, raw: true });
     if (!data) {
       return null;
     }
