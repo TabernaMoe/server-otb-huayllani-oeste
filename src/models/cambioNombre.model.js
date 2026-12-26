@@ -57,8 +57,10 @@ export const cambiarNombreModel = sequelize.define(
       type: DataTypes.ENUM('AGUA', 'ALCANTARILLADO'),
       defaultValue: 'AGUA',
     },
+
     monto: { type: DataTypes.DECIMAL(10, 2), allowNull: false },
     observacion: { type: DataTypes.STRING },
+    estado: { type: DataTypes.BOOLEAN, defaultValue: true },
   },
   {
     tableName: 'cambiar_nombre',

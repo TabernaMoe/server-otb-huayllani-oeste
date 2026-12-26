@@ -27,7 +27,6 @@ export class AccionAlcantarilladoRepository {
           'nombre_socio',
         ],
         [col('calleAccion.nombre_calle'), 'nombre_calle'],
-        'direccion',
       ],
       include: [
         {
@@ -66,8 +65,22 @@ export class AccionAlcantarilladoRepository {
   static async getByIdWithDetallesCobros({ id, transaction }) {
     const data = await accionModel.findByPk(id, {
       attributes: {
+        include: [
+          [
+            fn(
+              'concat_ws',
+              ' ',
+              col('socioAccion.cedula_identidad'),
+              col('socioAccion.nombres'),
+              col('socioAccion.primer_apellido'),
+              col('socioAccion.segundo_apellido'),
+            ),
+            'socio',
+          ],
+        ],
         exclude: ['createdAt', 'updatedAt', 'tarifa_id', 'nro_medidor'],
       },
+      include: [{ model: socioModel, as: 'socioAccion', attributes: [] }],
       raw: true,
       transaction,
     });
@@ -83,7 +96,6 @@ export class AccionAlcantarilladoRepository {
 
       where: { accion_id: id },
       include: [
-        // { model: detalleAccionModel, as: 'detalleAccionAD' },
         {
           model: cobroAccionModel,
           as: 'cobrosAccionDetalle',

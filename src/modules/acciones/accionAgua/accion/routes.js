@@ -25,7 +25,7 @@ routes
     asyncHandler(SocioController.getSelect),
   )
   .get('/tarifas', TaricaController.getSelect)
-  .get('/calles', CalleRamalController.getSelect)
+  .get('/calles', asyncHandler(CalleRamalController.getSelect))
   .get('/tipos-accion', asyncHandler(ControllerTipoAccion.getSelect))
   .get(
     '/detalles-accion/:id',

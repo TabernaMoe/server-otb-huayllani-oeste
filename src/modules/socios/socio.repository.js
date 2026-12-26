@@ -83,6 +83,64 @@ export class SocioRepository {
 
     return data;
   }
+  static async getSelectByCobro({ search = '' }) {
+    const filtros = {};
+    const termino = search?.trim() || '';
+
+    const nombreCompleto = fn(
+      'CONCAT_WS',
+      ' ',
+      col('nombres'),
+      col('primer_apellido'),
+      col('segundo_apellido'),
+    );
+
+    if (termino) {
+      const palabras = termino.split(/\s+/);
+
+      filtros[Op.or] = [
+        // Buscar por nombre completo
+        {
+          [Op.and]: palabras.map((palabra) =>
+            Sequelize.where(nombreCompleto, {
+              [Op.iLike]: `%${palabra}%`,
+            }),
+          ),
+        },
+
+        // Buscar por cédula de identidad
+        {
+          cedula_identidad: {
+            [Op.iLike]: `%${termino}%`,
+          },
+        },
+      ];
+    }
+
+    const data = await socioModel.findAll({
+      attributes: [
+        'id',
+        [nombreCompleto, 'nombre_completo'],
+        'cedula_identidad',
+      ],
+      include: [
+        {
+          model: usuarioModel,
+          as: 'usuarioSocio',
+          attributes: [],
+          where: {
+            estado: true,
+          },
+        },
+      ],
+      where: filtros,
+      limit: termino ? 20 : 10,
+      raw: true,
+      order: [['createdAt', 'DESC']],
+    });
+
+    return data;
+  }
   static async getByCi({ cedula_identidad, transaction = null }) {
     const data = await socioModel.findOne({
       where: {

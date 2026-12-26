@@ -56,6 +56,7 @@ export class CambioNombreRepository {
       order: [['createdAt', 'DESC']],
       limit,
       offset,
+      raw: true,
       distinct: true,
       subQuery: false,
     });
@@ -82,6 +83,6 @@ export class CambioNombreRepository {
       return data;
     }
     await data.update(payload, { transaction });
-    return !data ? null : data;
+    return data;
   }
 }

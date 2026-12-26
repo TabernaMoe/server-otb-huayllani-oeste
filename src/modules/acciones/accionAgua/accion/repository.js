@@ -71,7 +71,6 @@ export class AccionAguaRepository {
     }
     return data;
   }
-
   static async getByIdWithDetallesCobros({ id, transaction = null }) {
     const data = await accionModel.findByPk(id, {
       attributes: {

@@ -3,7 +3,6 @@ import {
   reqString,
   reqDecimal,
   reqEnum,
-  reqIntegerId,
 } from '../../../../validators/funcionesZod.js';
 
 export const detalleAccionSchema = z.object({
@@ -11,9 +10,6 @@ export const detalleAccionSchema = z.object({
     label: 'Nombre de calle',
     min: 3,
     max: 100,
-    regex: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s#.\-]+$/,
-    regexMessage:
-      'El nombre de la calle solo puede contener letras, números, espacios y los caracteres # . -',
   }),
   precio_accion: reqDecimal('Precio accion'),
   tipo_cobro: reqEnum({

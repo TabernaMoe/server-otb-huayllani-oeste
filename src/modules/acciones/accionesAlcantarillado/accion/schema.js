@@ -1,8 +1,6 @@
 import z from 'zod';
 import {
   reqString,
-  reqInteger,
-  reqEstadoAccion,
   reqArrayInteger,
   reqIntegerSelect,
   reqIntegerId,
@@ -18,19 +16,19 @@ export const accionSchema = z.object({
     label: 'Dirección',
     min: 5,
     max: 255,
-    regex: /^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9\s#\-.,/]+$/,
-    regexMessage: 'La dirección contiene caracteres inválidos',
   }),
   observacion: reqString({
     label: 'Dirección',
     min: 5,
     max: 255,
-    regex: /^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9\s#\-.,/]+$/,
-    regexMessage: 'La dirección contiene caracteres inválidos',
     required: false,
   }),
 
   detallesAccion: reqArrayInteger(),
+  estado: reqEnum({
+    label: 'Estado',
+    values: ['ACTIVO', 'ANULADO'],
+  }),
 });
 
 export const accionUpdateSchema = z.object({
@@ -42,24 +40,21 @@ export const accionUpdateSchema = z.object({
     label: 'Dirección',
     min: 5,
     max: 255,
-    regex: /^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9\s#\-.,/]+$/,
-    regexMessage: 'La dirección contiene caracteres inválidos',
     required: false,
   }),
   observacion: reqString({
     label: 'Dirección',
     min: 5,
     max: 255,
-    regex: /^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9\s#\-.,/]+$/,
-    regexMessage: 'La dirección contiene caracteres inválidos',
     required: false,
   }),
-
   detallesAccion: reqArrayInteger('Detalles accion', false),
-});
 
-export const estadoAccionSchema = z.object({
-  estado: reqEstadoAccion(),
+  estado: reqEnum({
+    label: 'Estado',
+    values: ['ACTIVO', 'ANULADO'],
+    required: false,
+  }),
 });
 
 export const cambioNombreSchema = z.object({

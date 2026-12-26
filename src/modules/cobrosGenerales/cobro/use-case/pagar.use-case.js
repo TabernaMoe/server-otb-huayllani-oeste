@@ -5,6 +5,7 @@ import { ReciboRepository } from '../../recibo/repository.js';
 import { sequelize } from '../../../../config/database.js';
 import { SocioRepository } from '../../../socios/socio.repository.js';
 import { AccionRepository } from '../../../acciones/accion/repository.js';
+import { fechaBonita } from '../../../../utils/funciones.js';
 
 export class PagarUseCase {
   static async execute({ cobros = [], monto, metodo_pago }) {
@@ -21,7 +22,7 @@ export class PagarUseCase {
         transaction: t,
       });
 
-      if (buscarCobros) {
+      if (!buscarCobros) {
         const err = new Error(
           'Algunos cobros no existen, no pertenecen al socio o ya están pagados',
         );
@@ -119,7 +120,7 @@ export class PagarUseCase {
         transaction: t,
       });
       return {
-        socio: `${buscarSocio.ci_socio} ${buscarSocio.nombres} ${buscarSocio.primer_apellido} ${buscarSocio.segundo_apellido}`,
+        socio: `${buscarSocio.cedula_identidad} ${buscarSocio.nombres} ${buscarSocio.primer_apellido} ${buscarSocio.segundo_apellido}`,
         codigo_interno: buscarAccion.codigo_interno,
         numero_recibo: crearRecibo.numero_recibo,
         fecha_emision: fechaBonita(crearRecibo.createdAt),

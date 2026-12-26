@@ -34,20 +34,13 @@ export class CalleRamalController {
       next(e);
     }
   }
-  static async getSelect(req, res, next) {
-    try {
-      let search = req.query.search;
+  static async getSelect(req, res) {
+    const data = await GetSelectUseCase.execute();
 
-      const data = await GetSelectUseCase.execute({ searchQuery: search });
-
-      return res.status(200).json({
-        ok: true,
-        message: 'Calles obtenidas correctamente para el select',
-        data,
-      });
-    } catch (e) {
-      next(e);
-    }
+    return res.status(200).json({
+      ok: true,
+      data,
+    });
   }
   static async getId(req, res, next) {
     try {

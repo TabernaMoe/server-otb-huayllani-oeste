@@ -15,14 +15,14 @@ const routes = new Router();
 
 routes
   .get(
-    '/select-accion',
+    '/acciones',
     validateRequest({ querySchema: accionQuery }),
     asyncHandler(AccionController.getSelectByServicio),
   )
   .get(
     '/socios',
     validateRequest({ querySchema: searchQuerySchema }),
-    asyncHandler(SocioController.getSelect),
+    asyncHandler(SocioController.getSelectByCobro),
   )
   .get(
     '/socios/:id',

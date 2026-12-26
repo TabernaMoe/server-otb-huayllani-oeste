@@ -11,24 +11,12 @@ export class CalleRepository {
     }
     return data;
   }
-  static async getSelect({ search = '' }) {
-    let where = {};
-
-    if (search) {
-      where[Op.or] = [
-        {
-          nombre_calle: {
-            [Op.iLike]: `%${search}%`,
-          },
-        },
-      ];
-    }
+  static async getSelect() {
     const data = await calleRamalModel.findAll({
       attributes: [
         ['id', 'value'],
         ['nombre_calle', 'label'],
       ],
-      limit: 10,
       raw: true,
     });
 

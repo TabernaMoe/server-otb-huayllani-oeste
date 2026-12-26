@@ -76,6 +76,31 @@ export const paginationQuerySchema = z.object({
     .default(''),
 });
 
+export const paginationQueryByTipoServicioSchema = z.object({
+  page: z.coerce
+    .number()
+    .int('La página debe ser un número entero')
+    .positive('La página debe ser mayor a 0')
+    .default(1),
+
+  limit: z.coerce
+    .number()
+    .int('El límite debe ser un número entero')
+    .positive('El límite debe ser mayor a 0')
+    .max(100, 'El límite máximo es 100')
+    .default(10),
+
+  search: z
+    .string()
+    .trim()
+    .max(100, 'La búsqueda no debe superar los 100 caracteres')
+    .optional()
+    .default(''),
+  tipo_servicio: z.enum(['AGUA', 'ALCANTARILLADO'], {
+    error:
+      'El tipo de servicio es obligatorio y debe ser AGUA o ALCANTARILLADO',
+  }),
+});
 export const searchQuerySchema = z.object({
   search: z
     .string()

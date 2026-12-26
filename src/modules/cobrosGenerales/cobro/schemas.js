@@ -8,8 +8,14 @@ import z from 'zod';
 export const CobroQuery = z.object({
   tipo_cobro: reqEnum({
     label: 'Tipo cobro',
-    required: false,
-    values: ['TODOS', 'ACCION_ALCANTARILLADO', 'ACCION_AGUA'],
+    values: [
+      'TODOS',
+      'ACCION_ALCANTARILLADO',
+      'ACCION_AGUA',
+      'MULTA',
+      'ASAMBLEA',
+      'LECTURA_AGUA',
+    ],
   }),
 });
 

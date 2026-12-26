@@ -3,6 +3,7 @@ import { asyncHandler } from '../../../../utils/asyncHandler.js';
 import {
   idParamSchema,
   validateRequest,
+  searchQuerySchema,
 } from '../../../../middlewares/validateRequest.middlewares.js';
 import { AccionAlcantarilladoController } from './controller.js';
 import { accionSchema, accionUpdateSchema } from './schema.js';
@@ -15,8 +16,12 @@ const routes = new Router();
 
 routes
   .get('/', asyncHandler(AccionAlcantarilladoController.getAll))
-  .get('/socio', SocioController.getSelect)
-  .get('/calle', CalleRamalController.getSelect)
+  .get(
+    '/socios',
+    validateRequest({ querySchema: searchQuerySchema }),
+    asyncHandler(SocioController.getSelect),
+  )
+  .get('/calles', asyncHandler(CalleRamalController.getSelect))
   .get('/detalles-accion', asyncHandler(DetalleAccionController.getSelect))
   .get(
     '/:id',
