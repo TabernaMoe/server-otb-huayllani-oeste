@@ -106,7 +106,7 @@ export class CobroRepository {
       return null;
     }
     await data.update(payload, { transaction });
-    return !data ? null : data;
+    return data;
   }
   static async create({ payload, transaction = null }) {
     const data = await cobroModel.create(payload, { transaction });
@@ -126,7 +126,6 @@ export class CobroRepository {
         },
         estado: 'PENDIENTE',
       },
-      //returning: true, devolver registro eliminados
       transaction,
     });
 

@@ -19,10 +19,6 @@ import {
 const routes = new Router();
 //acciones colocar
 routes
-
-
-
-
   .get('/', checkPermiss('cobro.ver'), controller.getAll)
   .get(
     '/historial',

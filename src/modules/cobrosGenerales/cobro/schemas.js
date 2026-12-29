@@ -2,8 +2,17 @@ import {
   reqArrayInteger,
   reqDecimal,
   reqEnum,
+  reqInteger,
+  reqString,
 } from '../../../validators/funcionesZod.js';
 import z from 'zod';
+
+export const crearCobroSchema = z.object({
+  accion_id: reqInteger('Accion'),
+  concepto: reqString({ label: 'Conceto' }),
+  descripcion: reqString({ label: 'Descripcion' }),
+  monto: reqDecimal({ label: 'Monto' }),
+});
 
 export const CobroQuery = z.object({
   tipo_cobro: reqEnum({

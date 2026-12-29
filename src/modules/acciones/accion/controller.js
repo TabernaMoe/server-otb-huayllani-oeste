@@ -20,9 +20,7 @@ export class AccionController {
       tipo_servicio: filtros.tipo_servicio,
       search: filtros.search,
     });
-    return res
-      .status(200)
-      .json({ ok: true, message: 'Datos obtenidos correctamente', data });
+    return res.status(200).json({ ok: true, data });
   }
   static async GetAccionByTipoServicio(req, res) {
     const data = await GetAccionByTipoServicioUseCase.execute({

@@ -1,5 +1,17 @@
 import z from 'zod';
-import { reqEnum } from '../../../validators/funcionesZod.js';
+import {
+  reqEnum,
+  reqString,
+  reqInteger,
+  reqDecimal,
+} from '../../../validators/funcionesZod.js';
+
+export const crearReciboSchema = z.object({
+  accion_id: reqInteger('Accion'),
+  concepto: reqString({ label: 'Conceto' }),
+  descripcion: reqString({ label: 'Descripcion' }),
+  monto: reqDecimal({ label: 'Monto' }),
+});
 
 export const SelectAccionSchema = z.object({
   tipo_servicio: reqEnum({

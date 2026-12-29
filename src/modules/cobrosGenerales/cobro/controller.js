@@ -1,8 +1,15 @@
+import { CreateCobroUseCase } from './use-case/create-cobro.use-case.js';
 import { GetCobrosBySocioUseCase } from './use-case/get-cobros-by-socio-use-case.js';
 import { GetCobrosByAccionUseCase } from './use-case/get-cobros-by-accion.use-case.js';
 import { PagarUseCase } from './use-case/pagar.use-case.js';
 
 export class CobroController {
+  static async create(req, res) {
+    const data = await CreateCobroUseCase.execute({
+      payload: req.validated.body,
+    });
+    return res.status(200).json({ ok: true, data });
+  }
   static async getCobrosBySocio(req, res) {
     const data = await GetCobrosBySocioUseCase.execute({
       socio_id: req.validated.params.id,
